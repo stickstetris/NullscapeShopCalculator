@@ -104,6 +104,21 @@ arroganceConceitDelusionInput.addEventListener('input', () => {
 
 curseSearchInput.addEventListener('input', render);
 
+// Clear gifts when clicked
+let goldenGiftsBeforeEdit = '';
+
+currentMoneyInput.addEventListener('focus', () => {
+  goldenGiftsBeforeEdit = currentMoneyInput.value;
+  currentMoneyInput.value = '';
+});
+
+currentMoneyInput.addEventListener('blur', () => {
+  if (currentMoneyInput.value === '') {
+    currentMoneyInput.value = goldenGiftsBeforeEdit;
+    update();
+  }
+});
+
 playerCountInput.addEventListener('input', () => {
   syncPartySizeWithPlayerCount();
   update();
