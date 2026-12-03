@@ -6,6 +6,7 @@ import {
   currentMoneyInput,
   currentLevelInput,
   nothingCurseInput,
+  wishPerfectionInput,
   dependenceDelusionInput,
   arroganceConceitDelusionInput,
   playerCountInput,
@@ -21,6 +22,7 @@ import {
   resetRunSettings,
   isSoloOrDuoSelected,
   syncPartySizeWithPlayerCount,
+  clearWishPerfection,
 } from './settings.js';
 import { catalog, ownedUpgrades, clearSelections, clampOwnedToMax } from './state.js';
 import { getMaxStacks } from './rules.js';
@@ -64,6 +66,7 @@ function purchase() {
 
   setSharedGoldenGifts(result.remainingMoney);
   setCurrentLevel(result.nextLevel);
+  clearWishPerfection();
   update();
 }
 
@@ -89,7 +92,7 @@ async function loadCurses() {
   }
 }
 
-[currentMoneyInput, currentLevelInput, nothingCurseInput, dependenceDelusionInput, difficultySelect, partySizeSelect].forEach((input) => {
+[currentMoneyInput, currentLevelInput, nothingCurseInput, wishPerfectionInput, dependenceDelusionInput, difficultySelect, partySizeSelect].forEach((input) => {
   input.addEventListener('input', update);
 });
 

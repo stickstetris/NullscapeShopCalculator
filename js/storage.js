@@ -13,6 +13,7 @@ export function saveState() {
     playerCount: settings.playerCount,
     partySize: settings.partySize,
     nothingCurse: settings.nothingCurse,
+    wishPerfection: settings.wishPerfection,
     dependenceDelusion: settings.dependenceDelusion,
     arroganceConceitDelusion: settings.arroganceConceitDelusion,
     ownedUpgrades: Array.from(ownedUpgrades.entries()),

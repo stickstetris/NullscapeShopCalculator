@@ -5,6 +5,7 @@ import {
   playerCountInput,
   partySizeSelect,
   nothingCurseInput,
+  wishPerfectionInput,
   dependenceDelusionInput,
   arroganceConceitDelusionInput,
 } from './dom.js';
@@ -22,6 +23,7 @@ export function getCurrentSettings() {
     playerCount: readPlayerCount(),
     partySize: partySizeSelect.value,
     nothingCurse: nothingCurseInput.checked,
+    wishPerfection: wishPerfectionInput.checked,
     dependenceDelusion: dependenceDelusionInput.checked,
     arroganceConceitDelusion: arroganceConceitDelusionInput.checked,
   };
@@ -34,6 +36,7 @@ export function applySettings(state) {
   partySizeSelect.value = state.partySize ?? 'solo';
   playerCountInput.value = state.playerCount ?? '';
   nothingCurseInput.checked = Boolean(state.nothingCurse);
+  wishPerfectionInput.checked = Boolean(state.wishPerfection);
   dependenceDelusionInput.checked = Boolean(state.dependenceDelusion);
   arroganceConceitDelusionInput.checked = Boolean(state.arroganceConceitDelusion);
 }
@@ -46,10 +49,16 @@ export function setCurrentLevel(level) {
   currentLevelInput.value = level;
 }
 
+// Wished Perfection's discount only lasts for one shop.
+export function clearWishPerfection() {
+  wishPerfectionInput.checked = false;
+}
+
 export function resetRunSettings() {
   setSharedGoldenGifts(0);
   currentLevelInput.value = '3';
   nothingCurseInput.checked = false;
+  wishPerfectionInput.checked = false;
   dependenceDelusionInput.checked = false;
   arroganceConceitDelusionInput.checked = false;
 }

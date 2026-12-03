@@ -11,6 +11,7 @@ export const difficultySelect = byId('difficulty');
 export const playerCountInput = byId('player-count');
 export const partySizeSelect = byId('party-size');
 export const nothingCurseInput = byId('nothing-curse');
+export const wishPerfectionInput = byId('wish-perfection');
 
 export const shopGrid = byId('shop-grid');
 export const shopMoney = byId('shop-money');

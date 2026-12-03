@@ -1,6 +1,8 @@
 // Party+ prices used to be divided by 1.125; the update removed that, so Party+ is now plain base * sqrt(players).
 const PARTY_PLUS_DIVISOR = 1;
-const NOTHING_CURSE_MULTIPLIER = 0.85;
+// Shop discounts add together: Nothing? (15%) and Wished Perfection (10%) give 25% off. Might be wrong
+const NOTHING_CURSE_DISCOUNT = 0.15;
+const WISH_PERFECTION_DISCOUNT = 0.1;
 
 function getEffectivePartySize(playerCount, partySize) {
   if (playerCount > 8) {
@@ -87,7 +89,7 @@ function applySoloPricing(price, upgrade, { playerCount, partySize, difficulty }
 
 // Final in-game price of the next stack of an upgrade.
 export function getAdjustedCost(upgrade, owned, settings) {
-  const { playerCount, partySize, nothingCurse } = settings;
+  const { playerCount, partySize, nothingCurse, wishPerfection } = settings;
 
   let price = getBaseUpgradeCost(upgrade, owned, settings);
 
@@ -98,9 +100,8 @@ export function getAdjustedCost(upgrade, owned, settings) {
     price /= PARTY_PLUS_DIVISOR;
   }
 
-  if (nothingCurse) {
-    price *= NOTHING_CURSE_MULTIPLIER;
-  }
+  const discount = (nothingCurse ? NOTHING_CURSE_DISCOUNT : 0) + (wishPerfection ? WISH_PERFECTION_DISCOUNT : 0);
+  price *= 1 - discount;
 
   return Math.ceil(price);
 }
