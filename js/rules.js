@@ -181,13 +181,26 @@ export function getShopItems(upgrades, settings, owned) {
 }
 
 // Shops appear on levels ending in 0, 3, 5 or 8.
+const SHOP_LEVEL_DIGITS = new Set([0, 3, 5, 8]);
+
 export function getNextShopLevel(currentLevel) {
-  const validDigits = new Set([0, 3, 5, 8]);
   let nextLevel = currentLevel + 1;
 
-  while (!validDigits.has(nextLevel % 10)) {
+  while (!SHOP_LEVEL_DIGITS.has(nextLevel % 10)) {
     nextLevel += 1;
   }
 
   return nextLevel;
+}
+
+// The last shop level before this one, e.g. 18 -> 15.
+// Used for wish perfection shenanigans
+export function getPreviousShopLevel(currentLevel) {
+  let previousLevel = currentLevel - 1;
+
+  while (previousLevel > 0 && !SHOP_LEVEL_DIGITS.has(previousLevel % 10)) {
+    previousLevel -= 1;
+  }
+
+  return previousLevel;
 }

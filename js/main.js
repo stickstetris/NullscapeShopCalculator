@@ -23,6 +23,8 @@ import {
   isSoloOrDuoSelected,
   syncPartySizeWithPlayerCount,
   clearWishPerfection,
+  startWishPerfection,
+  endWishPerfection,
 } from './settings.js';
 import { catalog, ownedUpgrades, clearSelections, clampOwnedToMax } from './state.js';
 import { getMaxStacks } from './rules.js';
@@ -92,7 +94,18 @@ async function loadCurses() {
   }
 }
 
-[currentMoneyInput, currentLevelInput, nothingCurseInput, wishPerfectionInput, dependenceDelusionInput, difficultySelect, partySizeSelect].forEach((input) => {
+// Wished Perfection changes the current level back, can be reverted by untoggling.
+wishPerfectionInput.addEventListener('input', () => {
+  if (wishPerfectionInput.checked) {
+    startWishPerfection();
+  } else {
+    endWishPerfection();
+  }
+
+  update();
+});
+
+[currentMoneyInput, currentLevelInput, nothingCurseInput, dependenceDelusionInput, difficultySelect, partySizeSelect].forEach((input) => {
   input.addEventListener('input', update);
 });
 

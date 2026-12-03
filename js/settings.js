@@ -9,6 +9,7 @@ import {
   dependenceDelusionInput,
   arroganceConceitDelusionInput,
 } from './dom.js';
+import { getPreviousShopLevel } from './rules.js';
 
 function readPlayerCount() {
   return Math.max(1, Number(playerCountInput.value) || 1);
@@ -24,6 +25,8 @@ export function getCurrentSettings() {
     partySize: partySizeSelect.value,
     nothingCurse: nothingCurseInput.checked,
     wishPerfection: wishPerfectionInput.checked,
+    levelBeforeWishPerfection,
+    wishPerfectionLevel,
     dependenceDelusion: dependenceDelusionInput.checked,
     arroganceConceitDelusion: arroganceConceitDelusionInput.checked,
   };
@@ -37,6 +40,8 @@ export function applySettings(state) {
   playerCountInput.value = state.playerCount ?? '';
   nothingCurseInput.checked = Boolean(state.nothingCurse);
   wishPerfectionInput.checked = Boolean(state.wishPerfection);
+  levelBeforeWishPerfection = state.wishPerfection ? state.levelBeforeWishPerfection ?? null : null;
+  wishPerfectionLevel = state.wishPerfection ? state.wishPerfectionLevel ?? null : null;
   dependenceDelusionInput.checked = Boolean(state.dependenceDelusion);
   arroganceConceitDelusionInput.checked = Boolean(state.arroganceConceitDelusion);
 }
@@ -49,16 +54,41 @@ export function setCurrentLevel(level) {
   currentLevelInput.value = level;
 }
 
+// The Altar of Perfection only spawns on shop levels and wish gives an extra shop on the next level
+// (e.g. after buying at 15 the calculator is on 18, but the extra shop is on 16).
+// While the toggle is on, the level is moved there.
+let levelBeforeWishPerfection = null;
+let wishPerfectionLevel = null;
+
+export function startWishPerfection() {
+  const level = Number(currentLevelInput.value) || 1;
+  levelBeforeWishPerfection = level;
+  wishPerfectionLevel = Math.max(1, getPreviousShopLevel(level) + 1);
+  currentLevelInput.value = wishPerfectionLevel;
+}
+
+// Unchecking the toggle puts the level back, unless it was changed by hand in the meantime.
+export function endWishPerfection() {
+  if (levelBeforeWishPerfection !== null && Number(currentLevelInput.value) === wishPerfectionLevel) {
+    currentLevelInput.value = levelBeforeWishPerfection;
+  }
+
+  levelBeforeWishPerfection = null;
+  wishPerfectionLevel = null;
+}
+
 // Wished Perfection's discount only lasts for one shop.
 export function clearWishPerfection() {
   wishPerfectionInput.checked = false;
+  levelBeforeWishPerfection = null;
+  wishPerfectionLevel = null;
 }
 
 export function resetRunSettings() {
   setSharedGoldenGifts(0);
   currentLevelInput.value = '3';
   nothingCurseInput.checked = false;
-  wishPerfectionInput.checked = false;
+  clearWishPerfection();
   dependenceDelusionInput.checked = false;
   arroganceConceitDelusionInput.checked = false;
 }

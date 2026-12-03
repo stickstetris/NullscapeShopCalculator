@@ -14,6 +14,8 @@ export function saveState() {
     partySize: settings.partySize,
     nothingCurse: settings.nothingCurse,
     wishPerfection: settings.wishPerfection,
+    levelBeforeWishPerfection: settings.levelBeforeWishPerfection,
+    wishPerfectionLevel: settings.wishPerfectionLevel,
     dependenceDelusion: settings.dependenceDelusion,
     arroganceConceitDelusion: settings.arroganceConceitDelusion,
     ownedUpgrades: Array.from(ownedUpgrades.entries()),
