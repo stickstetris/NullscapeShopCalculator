@@ -66,7 +66,7 @@ function purchase() {
     return;
   }
 
-  setSharedGoldenGifts(result.remainingMoney);
+  setSharedGoldenGifts(0);
   setCurrentLevel(result.nextLevel);
   clearWishPerfection();
   update();
@@ -117,20 +117,6 @@ arroganceConceitDelusionInput.addEventListener('input', () => {
 
 curseSearchInput.addEventListener('input', render);
 
-// Clear gifts when clicked
-let goldenGiftsBeforeEdit = '';
-
-currentMoneyInput.addEventListener('focus', () => {
-  goldenGiftsBeforeEdit = currentMoneyInput.value;
-  currentMoneyInput.value = '';
-});
-
-currentMoneyInput.addEventListener('blur', () => {
-  if (currentMoneyInput.value === '') {
-    currentMoneyInput.value = goldenGiftsBeforeEdit;
-    update();
-  }
-});
 
 playerCountInput.addEventListener('input', () => {
   syncPartySizeWithPlayerCount();

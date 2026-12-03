@@ -115,13 +115,11 @@ export function canPurchaseSelectedItems(settings) {
   return selectedShopItems.size > 0 && settings.currentMoney >= getSelectedShopCost(settings);
 }
 
-// Buys the picked shop upgrades. Returns the Golden Gifts and level to move to, or null if nothing was bought.
+// Buys the picked shop upgrades. Returns the level to move to, or null if nothing was bought.
 export function purchaseSelectedItems(settings) {
   if (!canPurchaseSelectedItems(settings)) {
     return null;
   }
-
-  const totalCost = getSelectedShopCost(settings);
 
   selectedShopItems.forEach((upgradeName) => {
     const upgrade = findUpgrade(upgradeName);
@@ -140,7 +138,6 @@ export function purchaseSelectedItems(settings) {
   selectedShopItems.clear();
 
   return {
-    remainingMoney: settings.currentMoney - totalCost,
     nextLevel: getNextShopLevel(settings.currentLevel),
   };
 }
