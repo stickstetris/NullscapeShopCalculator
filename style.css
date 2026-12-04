@@ -418,9 +418,9 @@ section {
   margin-bottom: 0;
 }
 
-.wish-perfection-star {
-  font-size: 1.4rem;
-  line-height: 1;
+.wish-perfection-label {
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .shop-money-field input {
