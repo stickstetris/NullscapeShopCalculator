@@ -413,8 +413,14 @@ section {
 .shop-money-field {
   width: 220px;
 }
-.shop-actions .curse-control {
-  display: inline-flex;
+.shop-title-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.shop-title-row h2 {
   margin-bottom: 0;
 }
 
