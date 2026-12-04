@@ -47,7 +47,8 @@ export function applySettings(state) {
 }
 
 export function setSharedGoldenGifts(value) {
-  currentMoneyInput.value = String(Math.max(0, value));
+  const amount = Math.max(0, value);
+  currentMoneyInput.value = amount === 0 ? '' : String(amount);
 }
 
 export function setCurrentLevel(level) {
