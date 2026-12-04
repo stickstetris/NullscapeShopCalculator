@@ -82,7 +82,7 @@ section {
 
 .controls {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) 30px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin: 16px 0 24px;
   align-items: end;
@@ -142,12 +142,7 @@ section {
   background: rgb(168 85 247 / 0.25);
 }
 
-/* Nothing? curse control */
-
-.curse-field {
-  width: max-content;
-  justify-self: start;
-}
+/* Nothing? and Wished Perfection toggles */
 
 .curse-control {
   display: inline-flex;
@@ -171,9 +166,6 @@ section {
   margin: 0;
 }
 
-.visually-hidden-label {
-  visibility: hidden;
-}
 
 /* Responsive controls grid */
 
@@ -424,9 +416,9 @@ section {
   margin-bottom: 0;
 }
 
-.wish-perfection-label {
-  font-weight: 600;
-  white-space: nowrap;
+.wish-perfection-star {
+  font-size: 1.4rem;
+  line-height: 1;
 }
 
 .shop-money-field input {

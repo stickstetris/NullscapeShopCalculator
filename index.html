@@ -91,23 +91,6 @@
           </div>
 
 
-          <div class="field curse-field">
-            <span class="field-title visually-hidden-label">Nothing? Curse</span>
-            <label
-              for="nothing-curse"
-              class="curse-control"
-              title="Nothing? reduces shop prices by 15%."
-            >
-              <input id="nothing-curse" name="nothing-curse" type="checkbox">
-              <img
-                src="assets/nothing.png"
-                alt="Nothing? curse"
-                width="32"
-                height="32"
-                loading="lazy"
-              >
-            </label>
-          </div>
         </div>
         
       </section>
@@ -156,15 +139,27 @@
         <div class="shop-title-row">
           <h2 id="shop-heading">Shop</h2>
 
+          <label
+            for="nothing-curse"
+            class="curse-control"
+            title="Nothing? reduces shop prices by 15%."
+          >
+            <input id="nothing-curse" name="nothing-curse" type="checkbox">
+            <img
+              src="assets/nothing.png"
+              alt="Nothing? curse"
+              width="32"
+              height="32"
+              loading="lazy"
+            >
+          </label>
+
           <label for="wish-perfection" class="curse-control">
             <input id="wish-perfection" name="wish-perfection" type="checkbox">
-            <span class="wish-perfection-label">
-              10%
-              <span
-                class="help-mark"
-                title="10% discount for wished perfection altar"
-              >(?)</span>
-            </span>
+            <span
+              class="help-mark wish-perfection-star"
+              title="10% discount for wished perfection altar"
+            >&#9733;</span>
           </label>
         </div>
         <p id="shop-money" class="shop-money">Golden Gifts left: 0</p>
