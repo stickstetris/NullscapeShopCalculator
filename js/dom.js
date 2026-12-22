@@ -13,6 +13,9 @@ export const partySizeSelect = byId('party-size');
 export const nothingCurseInput = byId('nothing-curse');
 export const wishPerfectionInput = byId('wish-perfection');
 
+export const shopSection = byId('shop-section');
+export const shopActions = byId('shop-actions');
+export const popOutShopButton = byId('pop-out-shop');
 export const shopGrid = byId('shop-grid');
 export const shopMoney = byId('shop-money');
 

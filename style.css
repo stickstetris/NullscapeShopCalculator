@@ -425,6 +425,108 @@ section {
   width: 100%;
 }
 
+.pop-out-button {
+  display: inline-flex;
+  margin: 0 -8px 0 -6px;
+  padding: 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #d8b4fe;
+  cursor: pointer;
+}
+
+.pop-out-button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pop-out-button:hover {
+  background: rgb(168 85 247 / 0.25);
+  color: #f5e9ff;
+}
+
+.popout-placeholder {
+  text-align: center;
+}
+
+.popout-placeholder .help-button {
+  margin-top: 0;
+}
+
+.popout {
+  margin: 0;
+}
+
+.popout .shop {
+  min-height: 100vh;
+  margin: 0;
+  padding: 10px;
+  border: 0;
+  border-radius: 0;
+}
+
+.popout .pop-out-button {
+  display: none;
+}
+
+.popout .shop-title-row,
+.popout .shop-money {
+  margin: 0 0 6px;
+}
+
+.popout .shop-header {
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.popout .shop-actions {
+  width: 100%;
+  gap: 8px;
+}
+
+.popout .shop-actions .field {
+  flex: 1 1 90px;
+  width: auto;
+}
+
+.popout .shop-actions label {
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.popout .purchase-button {
+  margin-top: 0;
+  padding: 7px 10px;
+}
+
+.popout .shop-grid {
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 6px;
+}
+
+.popout .shop-card {
+  gap: 0.2rem;
+  padding: 6px;
+}
+
+.popout .shop-card img {
+  width: 56px;
+  height: 56px;
+}
+
+.popout .shop-card .enemy-badge {
+  width: 28px;
+  height: 28px;
+}
+
+.popout .shop-name {
+  font-size: 0.8rem;
+}
+
 /* Shown in the purification grid when the curse search matches nothing. */
 .curse-search-empty {
   grid-column: 1 / -1;

@@ -133,10 +133,23 @@
         <div class="upgrade-grid" id="upgrade-grid"></div>
       </section>
 
-      <section class="shop" aria-labelledby="shop-heading">
+      <section class="shop" id="shop-section" aria-labelledby="shop-heading">
     <div class="shop-header">
       <div class="shop-header-info">
         <div class="shop-title-row">
+          <button
+            type="button"
+            id="pop-out-shop"
+            class="pop-out-button"
+            title="Open the shop in a small window that stays on top"
+            aria-label="Pop out shop"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M10 5H5v14h14v-5M14 4h6v6M20 4l-9 9" />
+            </svg>
+          </button>
+
           <h2 id="shop-heading">Shop</h2>
 
           <label
@@ -165,7 +178,7 @@
         <p id="shop-money" class="shop-money">Golden Gifts left: 0</p>
       </div>
 
-      <div class="shop-actions">
+      <div class="shop-actions" id="shop-actions">
         <div class="field shop-money-field">
           <label for="current-money">Golden Gifts</label>
           <input

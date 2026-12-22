@@ -32,6 +32,7 @@ import { saveState, loadState, clearSavedState } from './storage.js';
 import { purchaseSelectedItems } from './cart.js';
 import { renderAll } from './ui/render.js';
 import { initHowToUseModal } from './ui/modal.js';
+import { initShopPopout } from './ui/popout.js';
 import { initUpdateCheck } from './updateCheck.js';
 
 function render() {
@@ -126,6 +127,7 @@ playerCountInput.addEventListener('input', () => {
 resetButton.addEventListener('click', resetAll);
 purchaseItemsButton.addEventListener('click', purchase);
 initHowToUseModal();
+initShopPopout();
 initUpdateCheck();
 
 loadUpgrades();
