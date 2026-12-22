@@ -124,6 +124,11 @@ playerCountInput.addEventListener('input', () => {
   update();
 });
 
+// Clicking highlights the whole number
+[currentLevelInput, playerCountInput].forEach((input) => {
+  input.addEventListener('click', () => input.select());
+});
+
 resetButton.addEventListener('click', resetAll);
 purchaseItemsButton.addEventListener('click', purchase);
 initHowToUseModal();
