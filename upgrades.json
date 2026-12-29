@@ -586,5 +586,62 @@
     "max": 1,
     "minLevel": 40,
     "earned": true
+  },
+  
+  {
+    "name": "Deeper Pockets",
+    "description": "+15 Gift Bag capacity. Third stack gives an extra +15.",
+    "image": "assets/deeper-pockets.png",
+    "cost": 50,
+    "max": 3,
+    "minLevel": 4
+  },
+  {
+    "name": "Promotion",
+    "description": "On deposit, the 2 highest gift collectors in a round will receive +0.5 gift collection range for 12 seconds.",
+    "image": "assets/promotion.png",
+    "cost": 50,
+    "max": 1,
+    "minLevel": 0
+  },
+  {
+    "name": "Insulated Fabric",
+    "description": "Gain +20% movement speed and last 18 seconds longer during the tempest.",
+    "image": "assets/insulated-fabric.png",
+    "cost": 50,
+    "max": 1,
+    "minLevel": 0
+  },
+  {
+    "name": "High Morale",
+    "description": "When a player enters the beacon, warm up and gain +25% movement speed for the rest of the level.",
+    "image": "assets/high-morale.png",
+    "cost": 50,
+    "max": 1,
+    "minLevel": 0
+  },
+  {
+    "name": "Extra Depots",
+    "description": "More gift deposits spawn per level.",
+    "image": "assets/extra-depots.png",
+    "cost": 50,
+    "max": 2,
+    "minLevel": 2
+  },
+  {
+    "name": "Stacked Odds",
+    "description": "+3 Gift Bag capacity for every unique enemy",
+    "image": "assets/stacked-odds.png",
+    "cost": 50,
+    "max": 1,
+    "minLevel": 0
+  },
+  {
+    "name": "Bottomless Bag",
+    "description": "+50% Gift Bag capacity.",
+    "image": "assets/bottomless-bag.png",
+    "cost": 1500,
+    "max": 2,
+    "minLevel": 10
   }
 ]

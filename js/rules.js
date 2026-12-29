@@ -153,6 +153,26 @@ export function shouldShowUpgrade(upgrade, settings) {
       return settings.difficulty !== 'Extreme';
     case 'Blossom':
       return meetsLevelRequirement(upgrade, settings);
+      
+    case 'Paycheck':
+      return settings.difficulty !== 'Tempest';
+    case 'Ice Skates':
+      return settings.difficulty !== 'Tempest';
+    case 'Deeper Pockets':
+      return settings.difficulty === 'Tempest';
+    case 'Promotion':
+      return settings.difficulty === 'Tempest';
+    case 'Insulated Fabric':
+      return settings.difficulty === 'Tempest';
+    case 'High Morale':
+      return settings.difficulty === 'Tempest';
+    case 'Extra Depots':
+      return settings.difficulty === 'Tempest';
+    case 'Stacked Odds':
+      return settings.difficulty === 'Tempest';
+    case 'Bottomless Bag':
+      return settings.difficulty === 'Tempest';
+    
     default:
       return true;
   }
