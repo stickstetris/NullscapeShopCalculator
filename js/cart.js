@@ -138,6 +138,6 @@ export function purchaseSelectedItems(settings) {
   selectedShopItems.clear();
 
   return {
-    nextLevel: getNextShopLevel(settings.currentLevel),
+    nextLevel: getNextShopLevel(settings),
   };
 }

@@ -60,9 +60,11 @@ export function getOwnedRival(upgrade, owned) {
 }
 
 export function getEffectiveMinLevel(upgrade, difficulty) {
-  return (difficulty === 'Casual' && upgrade.minLevelCasual != null)
-    ? upgrade.minLevelCasual
-    : upgrade.minLevel;
+  if (difficulty === 'Casual' && upgrade.minLevelCasual != null)
+    return upgrade.minLevelCasual;
+  else if (difficulty === 'Tempest')
+    return Math.floor(upgrade.minLevel * 0.5) //im pretty sure this is right
+  return upgrade.minLevel;
 }
 
 export function meetsLevelRequirement(upgrade, settings) {
@@ -203,13 +205,15 @@ export function getShopItems(upgrades, settings, owned) {
 // Shops appear on levels ending in 0, 3, 5 or 8.
 const SHOP_LEVEL_DIGITS = new Set([0, 3, 5, 8]);
 
-export function getNextShopLevel(currentLevel) {
-  let nextLevel = currentLevel + 1;
-
+export function getNextShopLevel(settings) {
+ 
+  let nextLevel = settings.currentLevel + 1;
+  if (settings.difficulty === 'Tempest') 
+	  return (nextLevel % 2 == 0 ? nextLevel : nextLevel + 1); //tempest has shops every even level
+	  
   while (!SHOP_LEVEL_DIGITS.has(nextLevel % 10)) {
     nextLevel += 1;
   }
-
   return nextLevel;
 }
 

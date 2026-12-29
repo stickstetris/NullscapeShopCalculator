@@ -46,7 +46,7 @@
     "costExtreme": 175,
     "costSoloExtreme": 150,
     "max": 1,
-    "minLevel": 5
+    "minLevel": 5,
   },
   {
     "name": "Better Jump Pads",
@@ -64,7 +64,7 @@
     "costCasual": 150,
     "costSoloCasual": 125,
     "max": 1,
-    "minLevel": 5
+    "minLevel": 5,
   },
   {
     "name": "Tria Orbs",
@@ -80,7 +80,7 @@
     "image": "assets/medal.png",
     "cost": 100,
     "max": 1,
-    "minLevel": 5
+    "minLevel": 5,
   },
   {
     "name": "Grace Wings",
@@ -99,7 +99,7 @@
     "image": "assets/grapple-points.png",
     "cost": 100,
     "max": 1,
-    "minLevel": 5
+    "minLevel": 5,
   },
   {
     "name": "Pocket Bell",
@@ -146,7 +146,7 @@
     "costExtreme": 725,
     "costSoloExtreme": 650,
     "max": 1,
-    "minLevel": 8
+    "minLevel": 8,
   },
   {
     "name": "Ice Skates",
@@ -593,32 +593,33 @@
     "description": "+15 Gift Bag capacity. Third stack gives an extra +15.",
     "image": "assets/deeper-pockets.png",
     "cost": 50,
+    "stackCosts": [50, 200, 450],
     "max": 3,
-    "minLevel": 4
+    "minLevel": 8
   },
   {
     "name": "Promotion",
     "description": "On deposit, the 2 highest gift collectors in a round will receive +0.5 gift collection range for 12 seconds.",
     "image": "assets/promotion.png",
-    "cost": 50,
+    "cost": 860,
     "max": 1,
-    "minLevel": 0
+    "minLevel": 16
   },
   {
     "name": "Insulated Fabric",
     "description": "Gain +20% movement speed and last 18 seconds longer during the tempest.",
     "image": "assets/insulated-fabric.png",
-    "cost": 50,
+    "cost": 860,
     "max": 1,
-    "minLevel": 0
+    "minLevel": 16
   },
   {
     "name": "High Morale",
     "description": "When a player enters the beacon, warm up and gain +25% movement speed for the rest of the level.",
     "image": "assets/high-morale.png",
-    "cost": 50,
+    "cost": 520,
     "max": 1,
-    "minLevel": 0
+    "minLevel": 12
   },
   {
     "name": "Extra Depots",
@@ -626,15 +627,15 @@
     "image": "assets/extra-depots.png",
     "cost": 50,
     "max": 2,
-    "minLevel": 2
+    "minLevel": 4
   },
   {
     "name": "Stacked Odds",
     "description": "+3 Gift Bag capacity for every unique enemy",
     "image": "assets/stacked-odds.png",
-    "cost": 50,
+    "cost": 440,
     "max": 1,
-    "minLevel": 0
+    "minLevel": 12
   },
   {
     "name": "Bottomless Bag",
@@ -642,6 +643,6 @@
     "image": "assets/bottomless-bag.png",
     "cost": 1500,
     "max": 2,
-    "minLevel": 10
+    "minLevel": 20
   }
 ]
