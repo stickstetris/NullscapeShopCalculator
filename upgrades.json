@@ -46,7 +46,7 @@
     "costExtreme": 175,
     "costSoloExtreme": 150,
     "max": 1,
-    "minLevel": 5,
+    "minLevel": 5
   },
   {
     "name": "Better Jump Pads",
@@ -64,7 +64,7 @@
     "costCasual": 150,
     "costSoloCasual": 125,
     "max": 1,
-    "minLevel": 5,
+    "minLevel": 5
   },
   {
     "name": "Tria Orbs",
@@ -80,7 +80,7 @@
     "image": "assets/medal.png",
     "cost": 100,
     "max": 1,
-    "minLevel": 5,
+    "minLevel": 5
   },
   {
     "name": "Grace Wings",
@@ -99,7 +99,7 @@
     "image": "assets/grapple-points.png",
     "cost": 100,
     "max": 1,
-    "minLevel": 5,
+    "minLevel": 5
   },
   {
     "name": "Pocket Bell",
@@ -146,7 +146,7 @@
     "costExtreme": 725,
     "costSoloExtreme": 650,
     "max": 1,
-    "minLevel": 8,
+    "minLevel": 8
   },
   {
     "name": "Ice Skates",
