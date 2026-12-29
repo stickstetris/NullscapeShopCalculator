@@ -160,6 +160,13 @@ export function shouldShowUpgrade(upgrade, settings) {
       return settings.difficulty !== 'Tempest';
     case 'Ice Skates':
       return settings.difficulty !== 'Tempest';
+    case 'Fanny Pack':
+      return settings.difficulty !== 'Tempest';
+    case 'Altar Boons':
+      return settings.difficulty !== 'Tempest';
+    case 'Magnified Levels':
+      return settings.difficulty !== 'Tempest';
+      
     case 'Deeper Pockets':
       return settings.difficulty === 'Tempest';
     case 'Promotion':
