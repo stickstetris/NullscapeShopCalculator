@@ -87,7 +87,7 @@ export function clearWishPerfection() {
 
 export function resetRunSettings() {
   setSharedGoldenGifts(0);
-  currentLevelInput.value = '3';
+  currentLevelInput.value = (difficultySelect.value === 'Tempest' ? '2' :'3');
   nothingCurseInput.checked = false;
   clearWishPerfection();
   dependenceDelusionInput.checked = false;
