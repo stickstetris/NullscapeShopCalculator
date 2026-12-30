@@ -602,7 +602,7 @@
     "description": "On deposit, the 2 highest gift collectors in a round will receive +0.5 gift collection range for 12 seconds.",
     "image": "assets/promotion.png",
     "cost": 860,
-    "max": 1,
+    "max": 3,
     "minLevel": 16
   },
   {

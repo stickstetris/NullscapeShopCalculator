@@ -150,7 +150,7 @@ export function shouldShowUpgrade(upgrade, settings) {
     case 'Miniature Hourglass':
       return settings.difficulty !== 'Casual';
     case 'Health Insurance':
-      return settings.playerCount > 3 && settings.difficulty !== 'Extreme';
+      return settings.playerCount > 3 && settings.difficulty !== 'Extreme' && settings.difficulty !== 'Tempest';
     case 'Soul Tracers':
       return settings.difficulty !== 'Extreme';
     case 'Blossom':
@@ -158,15 +158,24 @@ export function shouldShowUpgrade(upgrade, settings) {
       
     case 'Paycheck':
       return settings.difficulty !== 'Tempest';
-    case 'Ice Skates':
+    case 'Birthday Pony':
       return settings.difficulty !== 'Tempest';
     case 'Fanny Pack':
       return settings.difficulty !== 'Tempest';
-    case 'Altar Boons':
+    case 'Ice Skates':
+      return settings.difficulty !== 'Tempest';
+    case 'Gift Idol':
       return settings.difficulty !== 'Tempest';
     case 'Magnified Levels':
       return settings.difficulty !== 'Tempest';
-      
+    case 'Altar Boons':
+      return settings.difficulty !== 'Tempest';
+    case 'Quixotic Wing':
+      return settings.difficulty !== 'Tempest';
+    case 'Transient Pennon':
+      return settings.difficulty !== 'Tempest';
+    
+
     case 'Deeper Pockets':
       return settings.difficulty === 'Tempest';
     case 'Promotion':
@@ -174,7 +183,7 @@ export function shouldShowUpgrade(upgrade, settings) {
     case 'Insulated Fabric':
       return settings.difficulty === 'Tempest';
     case 'High Morale':
-      return settings.difficulty === 'Tempest';
+      return settings.difficulty === 'Tempest' && settings.partySize !== 'solo';
     case 'Extra Depots':
       return settings.difficulty === 'Tempest';
     case 'Stacked Odds':
