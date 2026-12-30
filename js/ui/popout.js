@@ -16,6 +16,7 @@ function preparePopout(popout) {
   popout.document.head.append(base, style);
   popout.document.title = document.title;
   popout.document.documentElement.lang = document.documentElement.lang;
+  popout.document.documentElement.className = document.documentElement.className;
   popout.document.body.className = 'popout';
 }
 

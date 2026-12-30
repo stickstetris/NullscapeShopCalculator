@@ -19,7 +19,8 @@
     "costCasual": 55,
     "costSoloCasual": 33,
     "max": 5,
-    "minLevel": 3
+    "minLevel": 3,
+    "tempest_disabled": true
   },
   {
     "name": "Swiftness Ring",
@@ -157,7 +158,8 @@
     "costCasual": 300,
     "costSoloCasual": 250,
     "max": 1,
-    "minLevel": 8
+    "minLevel": 8,
+    "tempest_disabled": true
   },
   {
     "name": "Fanny Pack",
@@ -168,7 +170,8 @@
     "costCasual": 250,
     "costSoloCasual": 250,
     "max": 1,
-    "minLevel": 8
+    "minLevel": 8,
+    "tempest_disabled": true
   },
   {
     "name": "Helmet",
@@ -404,7 +407,8 @@
     "costExtreme": 450,
     "costSoloExtreme": 400,
     "max": 1,
-    "minLevel": 10
+    "minLevel": 10,
+    "tempest_disabled": true
   },
   {
     "name": "Star Marts",
@@ -515,7 +519,8 @@
     "stackCostsExtreme": [600, 2750],
     "stackCostsSoloExtreme": [600, 2250],
     "max": 1,
-    "minLevel": 8
+    "minLevel": 8,
+    "tempest_disabled": true
   },
   {
     "name": "Health Insurance",
@@ -525,7 +530,8 @@
     "costCasual": 350,
     "costSoloCasual": 350,
     "max": 1,
-    "minLevel": 8
+    "minLevel": 8,
+    "tempest_disabled": true
   },
   {
     "name": "Fleeting Fate",
@@ -552,7 +558,8 @@
     "stackCostsExtreme": [3000, 9000, 15000, 20000],
     "stackCostsSoloExtreme": [3000, 9000, 15000, 20000],
     "max": 3,
-    "minLevel": 30
+    "minLevel": 30,
+    "tempest_disabled": true
   },
   {
     "name": "Transient Pennon",
@@ -564,7 +571,8 @@
     "costExtreme": 35000,
     "costSoloExtreme": 35000,
     "max": 1,
-    "minLevel": 30
+    "minLevel": 30,
+    "tempest_disabled": true
   },
   {
     "name": "Quixotic Wing",
@@ -576,7 +584,8 @@
     "costExtreme": 35000,
     "costSoloExtreme": 35000,
     "max": 1,
-    "minLevel": 30
+    "minLevel": 30,
+    "tempest_disabled": true
   },
   {
     "name": "Blossom",
@@ -586,5 +595,69 @@
     "max": 1,
     "minLevel": 40,
     "earned": true
+  },
+  {
+    "name": "Extra Depots",
+    "description": "More gift deposits spawn per level.",
+    "image": "assets/extra-depots.png",
+    "cost": 50,
+    "max": 2,
+    "minLevel": 2,
+    "tempest": true
+  },
+  {
+    "name": "Deeper Pockets",
+    "description": "+15 Gift Bag capacity. Third stack gives an extra +15.",
+    "image": "assets/deeper-pockets.png",
+    "cost": 50,
+    "stackCosts": [50, 200, 450, 800],
+    "max": 3,
+    "minLevel": 4,
+    "tempest": true
+  },
+  {
+    "name": "Stacked Odds",
+    "description": "+3 Gift Bag capacity for every unique enemy.",
+    "image": "assets/stacked-odds.png",
+    "cost": 440,
+    "max": 1,
+    "minLevel": 6,
+    "tempest": true
+  },
+  {
+    "name": "High Morale",
+    "description": "When a player enters the beacon, warm up and gain +25% movement speed for the rest of the level.",
+    "image": "assets/high-morale.png",
+    "cost": 520,
+    "max": 1,
+    "minLevel": 6,
+    "tempest": true
+  },
+  {
+    "name": "Promotion",
+    "description": "On deposit, the 2 highest gift collectors in a round will receive +0.5 gift collection range for 12 seconds. Player amount doubles every stack.",
+    "image": "assets/promotion.png",
+    "cost": 860,
+    "max": 3,
+    "minLevel": 8,
+    "tempest": true
+  },
+  {
+    "name": "Insulated Fabric",
+    "description": "Gain +20% movement speed and last 18 seconds longer during the tempest.",
+    "image": "assets/insulated-fabric.png",
+    "cost": 860,
+    "max": 1,
+    "minLevel": 8,
+    "tempest": true
+  },
+  {
+    "name": "Bottomless Bag",
+    "description": "+50% Gift Bag capacity.",
+    "image": "assets/bottomless-bag.png",
+    "cost": 1500,
+    "max": 3,
+    "minLevel": 10,
+    "tempest": true
   }
 ]

@@ -41,7 +41,7 @@ export function showTooltip(upgrade) {
     <p><strong>Cost:</strong> ${adjustedCost}</p>
     <p><strong>Owned:</strong> ${owned}/${getMaxStacks(upgrade, settings)}</p>
     <p><strong>Max:</strong> ${getMaxStacks(upgrade, settings)}</p>
-    <p><strong>Min level:</strong> ${getEffectiveMinLevel(upgrade, settings.difficulty)}</p>
+    <p><strong>Min level:</strong> ${getEffectiveMinLevel(upgrade, settings)}</p>
     ${prerequisiteText ? `<p><strong>Requirement:</strong> ${prerequisiteText}</p>` : ''}
     ${enemies.length ? `<p><strong>Requires enemy:</strong> ${enemies.join(', ')}</p>` : ''}
     ${rivals.length ? `<p><strong>Exclusive with:</strong> ${rivals.join(', ')}</p>` : ''}

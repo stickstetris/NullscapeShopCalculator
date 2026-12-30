@@ -8,6 +8,7 @@ import {
   wishPerfectionInput,
   dependenceDelusionInput,
   arroganceConceitDelusionInput,
+  tempestButton,
 } from './dom.js';
 import { getPreviousShopLevel } from './rules.js';
 
@@ -29,6 +30,7 @@ export function getCurrentSettings() {
     wishPerfectionLevel,
     dependenceDelusion: dependenceDelusionInput.checked,
     arroganceConceitDelusion: arroganceConceitDelusionInput.checked,
+    tempest: tempestButton.getAttribute('aria-pressed') === 'true',
   };
 }
 
@@ -44,6 +46,11 @@ export function applySettings(state) {
   wishPerfectionLevel = state.wishPerfection ? state.wishPerfectionLevel ?? null : null;
   dependenceDelusionInput.checked = Boolean(state.dependenceDelusion);
   arroganceConceitDelusionInput.checked = Boolean(state.arroganceConceitDelusion);
+  setTempest(Boolean(state.tempest));
+}
+
+export function setTempest(enabled) {
+  tempestButton.setAttribute('aria-pressed', String(enabled));
 }
 
 export function setSharedGoldenGifts(value) {
@@ -64,7 +71,7 @@ let wishPerfectionLevel = null;
 export function startWishPerfection() {
   const level = Number(currentLevelInput.value) || 1;
   levelBeforeWishPerfection = level;
-  wishPerfectionLevel = Math.max(1, getPreviousShopLevel(level) + 1);
+  wishPerfectionLevel = Math.max(1, getPreviousShopLevel(level, getCurrentSettings().tempest) + 1);
   currentLevelInput.value = wishPerfectionLevel;
 }
 
@@ -85,9 +92,14 @@ export function clearWishPerfection() {
   wishPerfectionLevel = null;
 }
 
+// The first shop is on level 3, or level 2 in The Tempest.
+export function resetLevel() {
+  setCurrentLevel(getCurrentSettings().tempest ? 2 : 3);
+}
+
 export function resetRunSettings() {
   setSharedGoldenGifts(0);
-  currentLevelInput.value = '3';
+  resetLevel();
   nothingCurseInput.checked = false;
   clearWishPerfection();
   dependenceDelusionInput.checked = false;

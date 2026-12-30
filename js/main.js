@@ -2,6 +2,7 @@ import {
   upgradeGrid,
   purificationShopGrid,
   resetButton,
+  tempestButton,
   purchaseItemsButton,
   currentMoneyInput,
   currentLevelInput,
@@ -25,6 +26,8 @@ import {
   clearWishPerfection,
   startWishPerfection,
   endWishPerfection,
+  setTempest,
+  resetLevel,
 } from './settings.js';
 import { catalog, ownedUpgrades, clearSelections, clampOwnedToMax } from './state.js';
 import { getMaxStacks } from './rules.js';
@@ -130,6 +133,17 @@ playerCountInput.addEventListener('input', () => {
 });
 
 resetButton.addEventListener('click', resetAll);
+tempestButton.addEventListener('click', () => {
+  setTempest(!getCurrentSettings().tempest);
+  resetLevel();
+
+  // The Tempest only exists on Standard for now.
+  if (getCurrentSettings().tempest) {
+    difficultySelect.value = 'Standard';
+  }
+
+  update();
+});
 purchaseItemsButton.addEventListener('click', purchase);
 initHowToUseModal();
 initShopPopout();

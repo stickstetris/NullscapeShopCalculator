@@ -18,6 +18,7 @@ export function saveState() {
     wishPerfectionLevel: settings.wishPerfectionLevel,
     dependenceDelusion: settings.dependenceDelusion,
     arroganceConceitDelusion: settings.arroganceConceitDelusion,
+    tempest: settings.tempest,
     ownedUpgrades: Array.from(ownedUpgrades.entries()),
   };
 

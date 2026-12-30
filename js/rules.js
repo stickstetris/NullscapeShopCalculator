@@ -59,14 +59,24 @@ export function getOwnedRival(upgrade, owned) {
     .find((name) => ownsUpgrade(owned, name)) ?? null;
 }
 
-export function getEffectiveMinLevel(upgrade, difficulty) {
+// Tempest level N unlocks what a normal run would at level 2N + 1.
+export function getUnlockLevel(normalLevel, tempest) {
+  return tempest ? Math.ceil((normalLevel - 1) / 2) : normalLevel;
+}
+
+export function getEffectiveMinLevel(upgrade, { difficulty, tempest }) {
+  // Tempest upgrades already list their Tempest level.
+  if (tempest) {
+    return upgrade.tempest ? upgrade.minLevel : getUnlockLevel(upgrade.minLevel, tempest);
+  }
+
   return (difficulty === 'Casual' && upgrade.minLevelCasual != null)
     ? upgrade.minLevelCasual
     : upgrade.minLevel;
 }
 
 export function meetsLevelRequirement(upgrade, settings) {
-  return settings.currentLevel >= getEffectiveMinLevel(upgrade, settings.difficulty);
+  return settings.currentLevel >= getEffectiveMinLevel(upgrade, settings);
 }
 
 const ENEMY_REQUIREMENTS = {
@@ -132,6 +142,10 @@ export function isPrerequisiteMet(upgrade, settings, owned) {
 
 // Whether an upgrade exists at all for this difficulty / lobby.
 export function shouldShowUpgrade(upgrade, settings) {
+  if (settings.tempest ? upgrade.tempest_disabled : upgrade.tempest) {
+    return false;
+  }
+
   switch (upgrade.name) {
     case 'Adrenaline':
       return settings.partySize === 'solo' || settings.partySize === 'duo';
@@ -151,6 +165,8 @@ export function shouldShowUpgrade(upgrade, settings) {
       return settings.playerCount > 3 && settings.difficulty !== 'Extreme';
     case 'Soul Tracers':
       return settings.difficulty !== 'Extreme';
+    case 'High Morale':
+      return settings.partySize !== 'solo';
     case 'Blossom':
       return meetsLevelRequirement(upgrade, settings);
     default:
@@ -161,7 +177,7 @@ export function shouldShowUpgrade(upgrade, settings) {
 export function getVisibleSortedUpgrades(upgrades, settings) {
   return upgrades
     .filter((upgrade) => shouldShowUpgrade(upgrade, settings))
-    .sort((a, b) => a.minLevel - b.minLevel || a.name.localeCompare(b.name));
+    .sort((a, b) => getEffectiveMinLevel(a, settings) - getEffectiveMinLevel(b, settings) || a.name.localeCompare(b.name));
 }
 
 // Upgrades marked "earned" in upgrades.json (Blossom) are never sold in the shop.
@@ -177,16 +193,20 @@ function isAvailableForShop(upgrade, settings, owned) {
 export function getShopItems(upgrades, settings, owned) {
   return upgrades
     .filter((upgrade) => isAvailableForShop(upgrade, settings, owned))
-    .sort((a, b) => a.minLevel - b.minLevel || a.cost - b.cost || a.name.localeCompare(b.name));
+    .sort((a, b) => getEffectiveMinLevel(a, settings) - getEffectiveMinLevel(b, settings) || a.cost - b.cost || a.name.localeCompare(b.name));
 }
 
-// Shops appear on levels ending in 0, 3, 5 or 8.
+// Shops appear on levels ending in 0, 3, 5 or 8, or on every even level in The Tempest.
 const SHOP_LEVEL_DIGITS = new Set([0, 3, 5, 8]);
 
-export function getNextShopLevel(currentLevel) {
+function isShopLevel(level, tempest) {
+  return tempest ? level % 2 === 0 : SHOP_LEVEL_DIGITS.has(level % 10);
+}
+
+export function getNextShopLevel(currentLevel, tempest) {
   let nextLevel = currentLevel + 1;
 
-  while (!SHOP_LEVEL_DIGITS.has(nextLevel % 10)) {
+  while (!isShopLevel(nextLevel, tempest)) {
     nextLevel += 1;
   }
 
@@ -195,10 +215,10 @@ export function getNextShopLevel(currentLevel) {
 
 // The last shop level before this one, e.g. 18 -> 15.
 // Used for wish perfection shenanigans
-export function getPreviousShopLevel(currentLevel) {
+export function getPreviousShopLevel(currentLevel, tempest) {
   let previousLevel = currentLevel - 1;
 
-  while (previousLevel > 0 && !SHOP_LEVEL_DIGITS.has(previousLevel % 10)) {
+  while (previousLevel > 0 && !isShopLevel(previousLevel, tempest)) {
     previousLevel -= 1;
   }
 
